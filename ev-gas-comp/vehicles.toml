@@ -1,0 +1,150 @@
+# Vehicle comparison config for compare_vehicles.py
+# Values seeded from Car-Cost-Comparison.xlsx.
+#
+# Layering (later wins):  [defaults] -> [ev] or [gas] -> the vehicle's own [[vehicles]] entry
+# So any key in [defaults]/[ev]/[gas] can be overridden for one vehicle by repeating it there.
+# Rates are fractions: 0.065 = 6.5%.
+
+# ---------------------------------------------------------------------------
+# Scenario: applies to the whole comparison
+# ---------------------------------------------------------------------------
+[shared]
+annual_miles = 25000
+ownership_years = 10          # the "decision" year the summary is computed at
+horizon_years = 20            # how far the charts run (crossovers are searched over this span)
+general_inflation = 0.03      # maintenance, insurance, registration, upgrades, repairs
+electricity_escalation = 0.03 # $/kWh change per year
+gas_escalation = 0.025        # $/gal change per year
+today_dollars = false         # true = inflation-adjusted dollars, false = nominal
+road_trip_miles = 500
+
+# ---------------------------------------------------------------------------
+# Per-vehicle defaults shared by EVs AND gas cars (override per vehicle as needed)
+# ---------------------------------------------------------------------------
+[defaults]
+sales_tax = 0.065
+incentives = 0                # rebates / tax credits taken at purchase
+down_payment = 0              # $; set per vehicle below
+apr = 0.065
+loan_years = 5                # 0 = pay cash
+depreciation = 0.10           # annual declining-balance rate
+maintenance = 0               # $/yr
+insurance = 0                 # $/yr
+registration = 0              # $/yr
+upgrades = 0                  # $/yr (mods, tires beyond maintenance, accessories...)
+repair_cost = 0               # one-time major repair in today's $
+repair_year = 0               # year it happens (0 = none)
+
+# ---------------------------------------------------------------------------
+# Common to every EV
+# ---------------------------------------------------------------------------
+[ev]
+home_price_kwh = 0.177
+public_price_kwh = 0.40
+public_share = 0.10           # share of miles charged at public chargers
+charge_efficiency = 0.90      # wall -> battery
+home_charger_kw = 10         # 1.4 = Level 1 outlet, ~7-11 = Level 2
+dc_avg_kw = 140                # AVERAGE DC fast-charge power over the session (xlsx value; 100-150 is typical)
+refuel_at = 0.10              # battery % when you stop to charge on a trip
+fill_to = 0.80                # battery % you charge to on a trip
+stop_overhead_min = 5
+cold_range_loss = 0.15
+battery_fade = 0.015          # range lost per year
+charger_install = 0           # set per vehicle (one-time, year 0)
+
+# ---------------------------------------------------------------------------
+# Common to every gas car
+# ---------------------------------------------------------------------------
+[gas]
+fuel_prices = { regular = 2.75, premium = 3.15 }   # $/gal today; vehicles pick one with `fuel = "..."`
+fuel = "regular"
+refuel_at = 0.10
+fill_to = 1.0
+fill_time_min = 7
+cold_range_loss = 0.08
+
+# ---------------------------------------------------------------------------
+# Vehicles: add/remove as many as you like. type = "ev" or "gas".
+#   gas: mpg, tank_gal, fuel (or gas_price to set $/gal directly)
+#   ev:  kwh_per_100mi (EPA, wall-to-wheels), battery_kwh (usable), charger_install
+# ---------------------------------------------------------------------------
+[[vehicles]]
+name = "Maverick"
+type = "gas"
+price = 32000
+down_payment = 3200
+depreciation = 0.08
+mpg = 27
+tank_gal = 16.5
+fuel = "regular"
+maintenance = 1000
+insurance = 1250
+registration = 100
+upgrades = 400
+
+[[vehicles]]
+name = "GR Corolla"
+type = "gas"
+price = 41000
+down_payment = 4100
+depreciation = 0.08
+mpg = 24
+tank_gal = 13.2
+fuel = "premium"
+maintenance = 1200
+insurance = 1300
+registration = 100
+upgrades = 1000
+
+[[vehicles]]
+name = "BRZ"
+type = "gas"
+price = 31000
+down_payment = 3100
+depreciation = 0.08
+mpg = 25
+tank_gal = 13.2
+fuel = "premium"
+maintenance = 1200
+insurance = 1300
+registration = 100
+upgrades = 1000
+
+[[vehicles]]
+name = "2022 M3P"
+type = "ev"
+price = 31000
+down_payment = 3100
+charger_install = 1200
+kwh_per_100mi = 26
+battery_kwh = 79
+maintenance = 500
+insurance = 1200
+registration = 125
+upgrades = 500
+
+[[vehicles]]
+name = "2026 M3P"
+type = "ev"
+price = 54000
+down_payment = 5400
+charger_install = 1200
+kwh_per_100mi = 30
+battery_kwh = 79
+maintenance = 500
+insurance = 1200
+registration = 125
+upgrades = 500
+
+[[vehicles]]
+name = "Slate Truck"
+type = "ev"
+price = 26000
+down_payment = 2600
+charger_install = 1200
+kwh_per_100mi = 28.5
+battery_kwh = 63
+maintenance = 500
+insurance = 1200
+registration = 125
+upgrades = 500
